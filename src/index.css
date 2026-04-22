@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@theme {
+  --color-ghost-bg: #000000;
+  --color-ghost-surface: #050505;
+  --color-ghost-card: rgba(17, 17, 17, 0.6);
+  --color-ghost-border: rgba(255, 255, 255, 0.08);
+  --color-ghost-accent: #818cf8; /* Softer Indigo (Indigo 400) */
+  --color-ghost-accent-foreground: #ffffff;
+  --color-ghost-muted: #71717a;
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-ghost-bg text-gray-300 font-sans selection:bg-ghost-accent/30 selection:text-white antialiased;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-ghost-card border border-ghost-border rounded-2xl backdrop-blur-xl shadow-2xl transition-all duration-300;
+  }
+  
+  .glass-border {
+    @apply border border-ghost-border backdrop-blur-md;
+  }
+
+  .action-button {
+    @apply bg-ghost-accent text-white px-6 py-2.5 rounded-xl font-semibold text-sm hover:brightness-110 active:scale-95 transition-all shadow-xl shadow-ghost-accent/20;
+  }
+
+  .secondary-button {
+    @apply border border-ghost-border bg-white/[0.02] px-6 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-white/5 backdrop-blur-sm transition-all;
+  }
+
+  .ghost-gradient {
+    /* More sophisticated glass background */
+    background: 
+      radial-gradient(circle at 50% -10%, rgba(129, 140, 248, 0.08) 0%, transparent 60%),
+      radial-gradient(circle at 100% 100%, rgba(129, 140, 248, 0.03) 0%, transparent 40%),
+      #000000;
+  }
+}
